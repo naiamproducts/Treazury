@@ -1,0 +1,19 @@
+{
+  "files": [
+    "ValueProposition",
+    "Problem",
+    "Product",
+    "Team",
+    "MarketSize",
+    "Competitors",
+    "GoToMarket",
+    "BusinessModel",
+    "LegalFramework",
+    "Traction",
+    "Pre-Seed",
+    "FAQ"
+  ],
+  "languages": ["en", "es"],
+  "version": "1.0.0",
+  "lastUpdated": "2026-12-03"
+}

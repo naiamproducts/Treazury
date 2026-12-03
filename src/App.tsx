@@ -1,15 +1,15 @@
 /**
- * PayStyle — App root
+ * Treazury — App root
  *
- * Routing logic:
+ * Routing:
  *  - URL has ?vault= / ?to= + amount  →  PaymentPage (buyer opens payment link)
- *  - auth.status === 'loading'        →  full-screen spinner
- *  - auth.status === 'unauthenticated'→  LandingPage → AuthPage
- *  - auth.status === 'pending_approval'→  PendingApproval screen
- *  - auth.status === 'authenticated'  →  Dashboard (Shell + views)
+ *  - /dataroom/*                      →  Public Data Room (no auth)
+ *  - /pitchdeck                       →  Redirect to /dataroom/pitchdeck
+ *  - otherwise                        →  MainApp (auth / landing / dashboard)
  */
 
 import { useEffect, useRef, useState } from 'react'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import { Loader2 } from 'lucide-react'
 import { useAuth } from './hooks/useAuth'
 import { useMerchantWallet } from './wallet/MerchantWalletContext'
@@ -24,6 +24,10 @@ import OrdersView from './components/dashboard/OrdersView'
 import CustomersView from './components/dashboard/CustomersView'
 import ChargesView from './components/dashboard/ChargesView'
 import SettingsView from './components/dashboard/SettingsView'
+import DataRoomHub from './components/dataroom/DataRoomHub'
+import DataRoomDoc from './components/dataroom/DataRoomDoc'
+import PitchDeckPage from './components/dataroom/PitchDeckPage'
+import SalesDeckPage from './components/dataroom/SalesDeckPage'
 import { useDashboardStore } from './store'
 import { supabase } from './lib/supabase'
 import { t } from './i18n/t'
@@ -31,10 +35,7 @@ import { toast } from 'sonner'
 
 type Stage = 'landing' | 'auth'
 
-export default function App() {
-  const params = new URLSearchParams(window.location.search)
-  const isPaymentLink = params.has('amount') && (params.has('vault') || params.has('to'))
-
+function MainApp() {
   const auth = useAuth()
   // The store reads and writes the signed-in tenant's rows. With no tenant
   // (signed out, or awaiting approval) it stays empty and issues no queries —
@@ -138,11 +139,6 @@ export default function App() {
         toast.warning(t('charges.error.activateAlerts'))
       })
   }, [auth, merchantWallet])
-
-  // ── Payment link (public, no auth needed) ──────────────────────────────
-  if (isPaymentLink) {
-    return <PaymentPage searchParams={params} />
-  }
 
   // ── Auth loading ────────────────────────────────────────────────────────
   if (auth.status === 'loading') {
@@ -269,5 +265,26 @@ onSignOut={() => { void auth.signOut() }}
         }}
       </Shell>
     </>
+  )
+}
+
+export default function App() {
+  const params = new URLSearchParams(window.location.search)
+  const isPaymentLink = params.has('amount') && (params.has('vault') || params.has('to'))
+
+  // Payment links take precedence regardless of path.
+  if (isPaymentLink) {
+    return <PaymentPage searchParams={params} />
+  }
+
+  return (
+    <Routes>
+      <Route path="/dataroom" element={<DataRoomHub />} />
+      <Route path="/dataroom/docs/:documentId" element={<DataRoomDoc />} />
+      <Route path="/dataroom/pitchdeck" element={<PitchDeckPage />} />
+      <Route path="/dataroom/salesdeck" element={<SalesDeckPage />} />
+      <Route path="/pitchdeck" element={<Navigate to="/dataroom/pitchdeck" replace />} />
+      <Route path="*" element={<MainApp />} />
+    </Routes>
   )
 }
