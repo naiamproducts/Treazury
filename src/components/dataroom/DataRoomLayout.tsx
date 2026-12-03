@@ -30,14 +30,11 @@ export default function DataRoomLayout({ children, hideFooter = false }: DataRoo
     <div className="luxe-landing min-h-screen font-sans text-platinum selection:bg-white selection:text-black">
       <header className="sticky top-0 z-50 border-b border-white/10 bg-onyx/80 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6">
-          <Link to="/dataroom" className="group flex items-center gap-2.5 shrink-0">
-            <div className="relative flex h-9 w-9 items-center justify-center rounded-full border border-luxeCyan/40 bg-luxeCyan/10 transition-all group-hover:bg-luxeCyan/20">
-              <div className="absolute inset-0.5 rounded-full border border-dashed border-luxeCyan/30" />
-              <span className="font-serif text-base font-bold text-luxeCyan transition-colors group-hover:text-platinum">T</span>
-            </div>
-            <span className="font-serif text-lg font-semibold tracking-tight text-platinum">
-              Treazury<span className="text-luxeCyan">.xyz</span>
+          <Link to="/dataroom" className="group flex items-baseline gap-1 shrink-0">
+            <span className="font-serif text-2xl sm:text-3xl tracking-tight text-white font-medium transition-colors group-hover:text-slate-200">
+              Treazury
             </span>
+            <span className="inline-block h-1.5 w-1.5 rounded-full bg-icyCyan opacity-90 shadow-[0_0_8px_rgba(165,243,252,0.8)]" />
           </Link>
 
           <nav className="hidden items-center gap-1 md:flex">
@@ -115,14 +112,9 @@ export default function DataRoomLayout({ children, hideFooter = false }: DataRoo
       {!hideFooter && (
         <footer className="border-t border-white/10 bg-black/20">
           <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 py-8 sm:px-6 md:flex-row">
-            <div className="flex items-center gap-2.5">
-              <div className="relative flex h-8 w-8 items-center justify-center rounded-full border border-luxeCyan/40 bg-luxeCyan/10">
-                <div className="absolute inset-0.5 rounded-full border border-dashed border-luxeCyan/30" />
-                <span className="font-serif text-sm font-bold text-luxeCyan">T</span>
-              </div>
-              <span className="font-serif font-semibold text-platinum">
-                Treazury<span className="text-luxeCyan">.xyz</span>
-              </span>
+            <div className="flex items-baseline gap-1">
+              <span className="font-serif text-xl tracking-tight text-white font-medium">Treazury</span>
+              <span className="inline-block h-1.5 w-1.5 rounded-full bg-icyCyan opacity-90 shadow-[0_0_8px_rgba(165,243,252,0.8)]" />
             </div>
             <p className="text-center text-xs text-silver">
               USDC settlement for cross-border trade services · Non-custodial · Arc
