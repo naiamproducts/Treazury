@@ -3,7 +3,7 @@ document: LegalFramework.md
 project: Treazury
 version: 1.0.0
 lastModified: 2026-12-03
-lastEditor: Matías Calin
+lastEditor: Treazury
 status: final
 priority: high
 phase: pre-seed

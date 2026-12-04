@@ -3,7 +3,7 @@ document: Product.md
 project: Treazury
 version: 1.0.0
 lastModified: 2026-12-03
-lastEditor: Joaquín Cortéz
+lastEditor: Treazury
 status: final
 priority: high
 phase: pre-seed

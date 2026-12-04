@@ -3,7 +3,7 @@ document: Competitors.md
 project: Treazury
 version: 1.0.0
 lastModified: 2026-12-03
-lastEditor: Ignacio del Corro
+lastEditor: Treazury
 status: final
 priority: medium
 phase: pre-seed

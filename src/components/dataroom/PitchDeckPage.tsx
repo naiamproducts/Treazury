@@ -215,37 +215,6 @@ function Slide6(_props: SlideProps) {
   )
 }
 
-function Slide7(_props: SlideProps) {
-  const members = [
-    { name: 'Ignacio del Corro', role: 'CEO & Founder', desc: 'Product, strategy, partnerships', icon: '🚀' },
-    { name: 'Joaquín Cortéz', role: 'CTO', desc: 'Arc, smart contracts, infrastructure', icon: '⚡' },
-    { name: 'Matías Calin', role: 'CLO', desc: 'Regulatory, compliance, legal framework', icon: '⚖️' },
-  ]
-  return (
-    <SlideShell className="items-center text-center">
-      <div className="mx-auto max-w-5xl">
-        <div className="mb-6 flex justify-center"><Badge tone="green">Team</Badge></div>
-        <h2 className="mb-10 font-serif text-3xl font-semibold tracking-tight text-platinum sm:text-5xl lg:text-6xl">
-          Founders
-          <span className="block text-emerald-300">Deep tech + trade + legal</span>
-        </h2>
-        <div className="grid gap-4 sm:grid-cols-3">
-          {members.map((m) => (
-            <div key={m.name} className="luxe-glass rounded-[1.25rem] p-6 text-center">
-              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-luxeCyan/20 bg-luxeCyan/10 text-2xl">
-                {m.icon}
-              </div>
-              <h4 className="font-serif text-xl font-semibold text-platinum">{m.name}</h4>
-              <p className="mb-2 font-mono text-[10px] uppercase tracking-wider text-luxeCyan">{m.role}</p>
-              <p className="text-sm text-silver">{m.desc}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </SlideShell>
-  )
-}
-
 function Slide8(_props: SlideProps) {
   const useOfFunds = [
     { icon: '🏗️', label: 'Product (40%)', desc: 'PDF export, multi-jurisdiction, mobile' },
@@ -286,7 +255,7 @@ function Slide8(_props: SlideProps) {
   )
 }
 
-const SLIDES = [Slide1, Slide2, Slide3, Slide4, Slide5, Slide6, Slide7, Slide8]
+const SLIDES = [Slide1, Slide2, Slide3, Slide4, Slide5, Slide6, Slide8]
 
 export default function PitchDeckPage() {
   const [current, setCurrent] = useState(0)
