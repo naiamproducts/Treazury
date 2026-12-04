@@ -331,29 +331,26 @@ export default function LandingPage({ onEnterApp, showRegister }: LandingPagePro
               </span>
               <div className="h-px bg-gradient-to-r from-transparent via-white/15 to-transparent flex-1"></div>
             </div>
-            <div className="relative w-full overflow-hidden rounded-xl bg-black/30 border border-white/5 py-3 px-2 [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]">
-              <div className="flex items-center justify-around gap-6 opacity-70 hover:opacity-100 transition-opacity">
-                <div className="flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors cursor-pointer">
-                  <img
-                    src="/logos/circle-usdc.svg"
-                    alt=""
-                    className="h-3.5 w-auto"
-                  />
-                  <span className="font-mono text-[10px] tracking-wider uppercase font-semibold text-slate-300">
-                    {t('landing.ticker.circle')}
-                  </span>
-                </div>
-                <span className="text-slate-600 text-xs select-none">•</span>
-                <div className="flex items-center gap-1.5 text-slate-400 hover:text-white transition-colors cursor-pointer">
-                  <img
-                    src="/logos/privy.svg"
-                    alt=""
-                    className="h-3.5 w-auto"
-                  />
-                  <span className="font-mono text-[10px] tracking-wider uppercase font-semibold text-slate-300">
-                    {t('landing.ticker.privy')}
-                  </span>
-                </div>
+            <div className="relative w-full overflow-hidden rounded-xl bg-black/30 border border-white/5 py-4 px-4 [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)]">
+              <div className="flex items-center justify-center gap-8 sm:gap-10 opacity-80 hover:opacity-100 transition-opacity">
+                <img
+                  src="/logos/circle-usdc.svg"
+                  alt="Circle USDC"
+                  className="h-5 w-auto brightness-0 invert"
+                  loading="lazy"
+                />
+                <img
+                  src="/logos/privy.svg"
+                  alt="Privy"
+                  className="h-5 w-auto brightness-0 invert"
+                  loading="lazy"
+                />
+                <img
+                  src="/logos/tangem.png"
+                  alt="Tangem"
+                  className="h-5 w-auto brightness-0 invert"
+                  loading="lazy"
+                />
               </div>
             </div>
           </div>
