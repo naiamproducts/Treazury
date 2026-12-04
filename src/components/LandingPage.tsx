@@ -336,7 +336,7 @@ export default function LandingPage({ onEnterApp, showRegister }: LandingPagePro
                 <img
                   src="/logos/circle-usdc.svg"
                   alt="Circle USDC"
-                  className="h-5 w-auto brightness-0 invert"
+                  className="h-6 w-auto brightness-0 invert"
                   loading="lazy"
                 />
                 <img
@@ -348,7 +348,7 @@ export default function LandingPage({ onEnterApp, showRegister }: LandingPagePro
                 <img
                   src="/logos/tangem.png"
                   alt="Tangem"
-                  className="h-5 w-auto brightness-0 invert"
+                  className="h-6 w-auto brightness-0 invert"
                   loading="lazy"
                 />
               </div>
